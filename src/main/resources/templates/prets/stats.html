@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Statistiques')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('stats')}"></nav>
+
+<main class="container page">
+    <div class="page-header">
+        <div>
+            <h1>Statistiques</h1>
+            <p>Vue synthétique sur les emprunts par niveau scolaire et les retards par mois.</p>
+        </div>
+    </div>
+
+    <section class="grid-2">
+        <article class="card">
+            <h2>Diagramme des prêts par niveau</h2>
+            <div th:if="${#lists.isEmpty(niveauChart)}" class="empty-state">Aucune statistique disponible.</div>
+            <div th:unless="${#lists.isEmpty(niveauChart)}" class="chart-block">
+                <div class="chart-row" th:each="item : ${niveauChart}">
+                    <div class="chart-label" th:text="${item.label}">Collège</div>
+                    <div class="chart-bar-wrap">
+                        <div class="chart-bar" th:style="'width:' + ${item.percent} + '%'">
+                            <span th:text="${item.value}">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table th:unless="${#lists.isEmpty(statsNiveau)}">
+                <thead>
+                <tr>
+                    <th>Niveau</th>
+                    <th>Nombre de prêts</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="stat : ${statsNiveau}">
+                    <td th:text="${stat.niveau}">Collège</td>
+                    <td th:text="${stat.nombrePrets}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="card">
+            <h2>Diagramme des retards par mois</h2>
+            <div th:if="${#lists.isEmpty(retardChart)}" class="empty-state">Aucun retard enregistré.</div>
+            <div th:unless="${#lists.isEmpty(retardChart)}" class="chart-block">
+                <div class="chart-row" th:each="item : ${retardChart}">
+                    <div class="chart-label" th:text="${item.label}">03/2026</div>
+                    <div class="chart-bar-wrap secondary">
+                        <div class="chart-bar secondary" th:style="'width:' + ${item.percent} + '%'">
+                            <span th:text="${item.value}">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table th:unless="${#lists.isEmpty(statsRetards)}">
+                <thead>
+                <tr>
+                    <th>Année</th>
+                    <th>Mois</th>
+                    <th>Nombre de retards</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="stat : ${statsRetards}">
+                    <td th:text="${stat.annee}">2026</td>
+                    <td th:text="${stat.mois}">3</td>
+                    <td th:text="${stat.nombreRetards}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
+    </section>
+</main>
+</body>
+</html>

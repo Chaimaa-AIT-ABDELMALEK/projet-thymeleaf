@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Nouveau prêt')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('prets')}"></nav>
+
+<main class="container page narrow">
+    <div class="page-header">
+        <div>
+            <h1>Enregistrer un prêt</h1>
+            <p>Choisissez un ouvrage disponible, l’élève concerné et les dates du prêt.</p>
+        </div>
+        <a class="btn" th:href="@{/prets}">Retour</a>
+    </div>
+
+    <section class="card">
+        <form th:action="@{/prets}" th:object="${pretForm}" method="post" class="form-grid">
+            <div>
+                <label for="ouvrageId">Ouvrage disponible</label>
+                <select id="ouvrageId" th:field="*{ouvrageId}">
+                    <option value="">Sélectionner</option>
+                    <option th:each="ouvrage : ${ouvrages}" th:value="${ouvrage.id}"
+                            th:text="${ouvrage.titre + ' (' + ouvrage.niveau + ')'}"></option>
+                </select>
+                <small class="error" th:if="${#fields.hasErrors('ouvrageId')}" th:errors="*{ouvrageId}"></small>
+            </div>
+
+            <div>
+                <label for="eleveId">Élève</label>
+                <select id="eleveId" th:field="*{eleveId}">
+                    <option value="">Sélectionner</option>
+                    <option th:each="eleve : ${eleves}" th:value="${eleve.id}"
+                            th:text="${eleve.nom + ' - ' + eleve.classe}"></option>
+                </select>
+                <small class="error" th:if="${#fields.hasErrors('eleveId')}" th:errors="*{eleveId}"></small>
+            </div>
+
+            <div>
+                <label for="datePret">Date de prêt</label>
+                <input id="datePret" type="date" th:field="*{datePret}">
+                <small class="error" th:if="${#fields.hasErrors('datePret')}" th:errors="*{datePret}"></small>
+            </div>
+
+            <div>
+                <label for="dateRetourPrevu">Date de retour prévue</label>
+                <input id="dateRetourPrevu" type="date" th:field="*{dateRetourPrevu}">
+                <small class="error" th:if="${#fields.hasErrors('dateRetourPrevu')}" th:errors="*{dateRetourPrevu}"></small>
+            </div>
+
+            <div class="form-actions full-width">
+                <button class="btn btn-primary" type="submit">Enregistrer</button>
+                <a class="btn" th:href="@{/prets}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

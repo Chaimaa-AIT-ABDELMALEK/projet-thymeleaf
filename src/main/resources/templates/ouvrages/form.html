@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header(${mode == 'create'} ? 'Nouvel ouvrage' : 'Modifier ouvrage')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('ouvrages')}"></nav>
+
+<main class="container page narrow">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${mode == 'create'} ? 'Ajouter un ouvrage' : 'Modifier un ouvrage'">Formulaire ouvrage</h1>
+            <p>Renseignez les informations pédagogiques de l’ouvrage.</p>
+        </div>
+        <a class="btn" th:href="@{/ouvrages}">Retour</a>
+    </div>
+
+    <section class="card">
+        <form th:action="${mode == 'create'} ? @{/ouvrages} : @{/ouvrages/{id}(id=${ouvrage.id})}" th:object="${ouvrage}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <div>
+                <label for="titre">Titre</label>
+                <input id="titre" type="text" th:field="*{titre}">
+                <small class="error" th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}"></small>
+            </div>
+
+            <div>
+                <label for="niveau">Niveau</label>
+                <select id="niveau" th:field="*{niveau}">
+                    <option value="">Sélectionner</option>
+                    <option value="Primaire">Primaire</option>
+                    <option value="Collège">Collège</option>
+                    <option value="Lycée">Lycée</option>
+                </select>
+                <small class="error" th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}"></small>
+            </div>
+
+            <div>
+                <label for="codeBarres">Code-barres</label>
+                <input id="codeBarres" type="text" th:field="*{codeBarres}">
+                <small class="error" th:if="${#fields.hasErrors('codeBarres')}" th:errors="*{codeBarres}"></small>
+            </div>
+
+            <div class="checkbox-row">
+                <input id="disponible" type="checkbox" th:field="*{disponible}">
+                <label for="disponible">Disponible</label>
+            </div>
+
+            <div class="form-actions full-width">
+                <button class="btn btn-primary" type="submit" th:text="${mode == 'create'} ? 'Ajouter' : 'Enregistrer'">Enregistrer</button>
+                <a class="btn" th:href="@{/ouvrages}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

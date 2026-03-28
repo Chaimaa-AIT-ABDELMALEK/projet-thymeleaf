@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header(${mode == 'create'} ? 'Nouvel élève' : 'Modifier élève')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('eleves')}"></nav>
+
+<main class="container page narrow">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${mode == 'create'} ? 'Ajouter un élève' : 'Modifier un élève'">Formulaire élève</h1>
+            <p>Complétez les informations de l’élève emprunteur.</p>
+        </div>
+        <a class="btn" th:href="@{/eleves}">Retour</a>
+    </div>
+
+    <section class="card">
+        <form th:action="${mode == 'create'} ? @{/eleves} : @{'/eleves/' + ${eleve.id}}" th:object="${eleve}" method="post" class="form-grid">
+            <div>
+                <label for="nom">Nom</label>
+                <input id="nom" type="text" th:field="*{nom}">
+                <small class="error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></small>
+            </div>
+
+            <div>
+                <label for="classe">Classe</label>
+                <input id="classe" type="text" th:field="*{classe}">
+                <small class="error" th:if="${#fields.hasErrors('classe')}" th:errors="*{classe}"></small>
+            </div>
+
+            <div>
+                <label for="matricule">Matricule</label>
+                <input id="matricule" type="text" th:field="*{matricule}">
+                <small class="error" th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}"></small>
+            </div>
+
+            <div class="form-actions full-width">
+                <button class="btn btn-primary" type="submit" th:text="${mode == 'create'} ? 'Ajouter' : 'Enregistrer'">Enregistrer</button>
+                <a class="btn" th:href="@{/eleves}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

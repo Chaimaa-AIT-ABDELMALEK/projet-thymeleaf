@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Ouvrages')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('ouvrages')}"></nav>
+
+<main class="container page">
+    <div class="page-header">
+        <div>
+            <h1>Gestion des ouvrages</h1>
+            <p>Ajoutez, modifiez, supprimez et filtrez les ouvrages par niveau ou disponibilité.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/ouvrages/nouveau}">Nouvel ouvrage</a>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+
+    <section class="card filters">
+        <form method="get" th:action="@{/ouvrages}" class="filter-form">
+            <div>
+                <label for="niveau">Niveau</label>
+                <select id="niveau" name="niveau">
+                    <option value="">Tous</option>
+                    <option value="Primaire" th:selected="${niveau == 'Primaire'}">Primaire</option>
+                    <option value="Collège" th:selected="${niveau == 'Collège'}">Collège</option>
+                    <option value="Lycée" th:selected="${niveau == 'Lycée'}">Lycée</option>
+                </select>
+            </div>
+            <div>
+                <label for="disponible">Disponibilité</label>
+                <select id="disponible" name="disponible">
+                    <option value="">Tous</option>
+                    <option value="true" th:selected="${disponible != null and disponible}">Disponible</option>
+                    <option value="false" th:selected="${disponible != null and !disponible}">Indisponible</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" type="submit">Filtrer</button>
+                <a class="btn" th:href="@{/ouvrages}">Réinitialiser</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <div th:if="${#lists.isEmpty(ouvrages)}" class="empty-state">Aucun ouvrage trouvé.</div>
+        <table th:unless="${#lists.isEmpty(ouvrages)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Niveau</th>
+                <th>Code-barres</th>
+                <th>Disponibilité</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ouvrage : ${ouvrages}">
+                <td th:text="${ouvrage.id}">1</td>
+                <td th:text="${ouvrage.titre}">Titre</td>
+                <td th:text="${ouvrage.niveau}">Collège</td>
+                <td th:text="${ouvrage.codeBarres}">OUV-001</td>
+                <td>
+                    <span class="badge" th:classappend="${ouvrage.disponible} ? ' success-badge' : ' danger-badge'"
+                          th:text="${ouvrage.disponible} ? 'Disponible' : 'Indisponible'">Disponible</span>
+                </td>
+                <td>
+                    <div class="table-actions">
+                        <a class="btn btn-small" th:href="@{'/ouvrages/' + ${ouvrage.id} + '/modifier'}">Modifier</a>
+                        <form th:action="@{'/ouvrages/' + ${ouvrage.id} + '/supprimer'}" method="post"
+                              onsubmit="return confirm('Supprimer cet ouvrage ?');">
+                            <button class="btn btn-small btn-danger" type="submit">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(title)">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title th:text="${title} + ' - Bibliothèque Scolaire'">Bibliothèque Scolaire</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+</header>
+
+<nav th:fragment="navbar(activePage)" class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="brand">Bibliothèque Scolaire</a>
+        <div class="nav-links">
+            <a th:href="@{/}" th:classappend="${activePage == 'home'} ? ' active' : ''">Accueil</a>
+            <a th:href="@{/ouvrages}" th:classappend="${activePage == 'ouvrages'} ? ' active' : ''">Ouvrages</a>
+            <a th:href="@{/eleves}" th:classappend="${activePage == 'eleves'} ? ' active' : ''">Élèves</a>
+            <a th:href="@{/prets}" th:classappend="${activePage == 'prets'} ? ' active' : ''">Prêts</a>
+            <a th:href="@{/prets/statistiques}" th:classappend="${activePage == 'stats'} ? ' active' : ''">Statistiques</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

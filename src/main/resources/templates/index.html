@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Accueil')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
+
+<main class="container page">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">CDI / Médiathèque interne</p>
+            <h1>Application de gestion de bibliothèque scolaire</h1>
+            <p class="lead">
+                Gérez les ouvrages pédagogiques, les élèves, les prêts, les retards et les statistiques
+                dans une interface simple et prête pour la démonstration.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" th:href="@{/ouvrages}">Voir les ouvrages</a>
+                <a class="btn" th:href="@{/prets/nouveau}">Enregistrer un prêt</a>
+            </div>
+        </div>
+        <div class="card accent-card">
+            <h3>Fonctions disponibles</h3>
+            <ul class="feature-list">
+                <li>CRUD complet des ouvrages et des élèves</li>
+                <li>Gestion du prêt et du retour</li>
+                <li>Filtrage par niveau et disponibilité</li>
+                <li>Prêts en retard par classe</li>
+                <li>Statistiques par niveau et par mois</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <article class="card stat-card">
+            <span>Total ouvrages</span>
+            <strong th:text="${nbOuvrages}">0</strong>
+        </article>
+        <article class="card stat-card">
+            <span>Total élèves</span>
+            <strong th:text="${nbEleves}">0</strong>
+        </article>
+        <article class="card stat-card">
+            <span>Total prêts</span>
+            <strong th:text="${nbPrets}">0</strong>
+        </article>
+    </section>
+
+    <section class="grid-2">
+        <article class="card">
+            <div class="section-head">
+                <h2>Prêts par niveau scolaire</h2>
+                <a class="btn btn-small" th:href="@{/prets/statistiques}">Voir plus</a>
+            </div>
+            <div th:if="${#lists.isEmpty(statsNiveau)}" class="empty-state">Aucune donnée disponible.</div>
+            <table th:unless="${#lists.isEmpty(statsNiveau)}">
+                <thead>
+                <tr>
+                    <th>Niveau</th>
+                    <th>Nombre de prêts</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="stat : ${statsNiveau}">
+                    <td th:text="${stat.niveau}">Collège</td>
+                    <td th:text="${stat.nombrePrets}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="card">
+            <div class="section-head">
+                <h2>Retards par mois</h2>
+                <a class="btn btn-small" th:href="@{/prets/statistiques}">Voir plus</a>
+            </div>
+            <div th:if="${#lists.isEmpty(statsRetards)}" class="empty-state">Aucun retard pour le moment.</div>
+            <table th:unless="${#lists.isEmpty(statsRetards)}">
+                <thead>
+                <tr>
+                    <th>Année</th>
+                    <th>Mois</th>
+                    <th>Retards</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="stat : ${statsRetards}">
+                    <td th:text="${stat.annee}">2026</td>
+                    <td th:text="${stat.mois}">3</td>
+                    <td th:text="${stat.nombreRetards}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
+    </section>
+</main>
+</body>
+</html>

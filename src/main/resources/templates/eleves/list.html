@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Élèves')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('eleves')}"></nav>
+
+<main class="container page">
+    <div class="page-header">
+        <div>
+            <h1>Gestion des élèves</h1>
+            <p>Ajoutez et mettez à jour les fiches élèves pour enregistrer les prêts.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/eleves/nouveau}">Nouvel élève</a>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+
+    <section class="card">
+        <div th:if="${#lists.isEmpty(eleves)}" class="empty-state">Aucun élève trouvé.</div>
+        <table th:unless="${#lists.isEmpty(eleves)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Classe</th>
+                <th>Matricule</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="eleve : ${eleves}">
+                <td th:text="${eleve.id}">1</td>
+                <td th:text="${eleve.nom}">Nom</td>
+                <td th:text="${eleve.classe}">Classe</td>
+                <td th:text="${eleve.matricule}">MAT001</td>
+                <td>
+                    <div class="table-actions">
+                        <a class="btn btn-small" th:href="@{'/eleves/' + ${eleve.id} + '/modifier'}">Modifier</a>
+                        <form th:action="@{'/eleves/' + ${eleve.id} + '/supprimer'}" method="post"
+                              onsubmit="return confirm('Supprimer cet élève ?');">
+                            <button class="btn btn-small btn-danger" type="submit">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

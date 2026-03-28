@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Prêts')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('prets')}"></nav>
+
+<main class="container page">
+    <div class="page-header">
+        <div>
+            <h1>Gestion des prêts</h1>
+            <p>Enregistrez les emprunts, les retours et consultez les prêts en retard par classe.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/prets/nouveau}">Nouveau prêt</a>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
+    <section class="card filters">
+        <form method="get" th:action="@{/prets}" class="filter-form">
+            <div>
+                <label for="classe">Classe à vérifier</label>
+                <input id="classe" type="text" name="classe" th:value="${classe}" placeholder="Ex: 2BAC-SM">
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" type="submit">Voir les retards</button>
+                <a class="btn" th:href="@{/prets}">Réinitialiser</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="card" th:if="${retards != null}">
+        <div class="section-head">
+            <h2>Prêts en retard <span th:if="${classe}">pour la classe <span th:text="${classe}"></span></span></h2>
+        </div>
+        <div th:if="${#lists.isEmpty(retards)}" class="empty-state">Aucun retard pour cette classe.</div>
+        <table th:unless="${#lists.isEmpty(retards)}">
+            <thead>
+            <tr>
+                <th>ID prêt</th>
+                <th>Élève</th>
+                <th>Classe</th>
+                <th>Ouvrage</th>
+                <th>Date retour prévue</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pret : ${retards}">
+                <td th:text="${pret.id}">1</td>
+                <td th:text="${pret.eleve.nom}">Nom</td>
+                <td th:text="${pret.eleve.classe}">Classe</td>
+                <td th:text="${pret.ouvrage.titre}">Titre</td>
+                <td th:text="${pret.dateRetourPrevu}">2026-03-01</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <div th:if="${#lists.isEmpty(prets)}" class="empty-state">Aucun prêt trouvé.</div>
+        <table th:unless="${#lists.isEmpty(prets)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ouvrage</th>
+                <th>Élève</th>
+                <th>Classe</th>
+                <th>Date prêt</th>
+                <th>Retour prévu</th>
+                <th>Retour réel</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pret : ${prets}">
+                <td th:text="${pret.id}">1</td>
+                <td th:text="${pret.ouvrage.titre}">Titre</td>
+                <td th:text="${pret.eleve.nom}">Nom</td>
+                <td th:text="${pret.eleve.classe}">Classe</td>
+                <td th:text="${pret.datePret}">2026-03-28</td>
+                <td th:text="${pret.dateRetourPrevu}">2026-04-04</td>
+                <td th:text="${pret.dateRetour != null ? pret.dateRetour : '-'}">-</td>
+                <td>
+                    <span class="badge success-badge" th:if="${pret.dateRetour != null}">Retourné</span>
+                    <span class="badge warning-badge" th:if="${pret.dateRetour == null and pret.dateRetourPrevu.isBefore(T(java.time.LocalDate).now())}">En retard</span>
+                    <span class="badge info-badge" th:if="${pret.dateRetour == null and !pret.dateRetourPrevu.isBefore(T(java.time.LocalDate).now())}">En cours</span>
+                </td>
+                <td>
+                    <div class="table-actions">
+                        <form th:if="${pret.dateRetour == null}" th:action="@{'/prets/' + ${pret.id} + '/retour'}" method="post">
+                            <button class="btn btn-small btn-primary" type="submit">Retour</button>
+                        </form>
+                        <form th:action="@{'/prets/' + ${pret.id} + '/supprimer'}" method="post"
+                              onsubmit="return confirm('Supprimer ce prêt ?');">
+                            <button class="btn btn-small btn-danger" type="submit">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
